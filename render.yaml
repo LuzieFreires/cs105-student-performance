@@ -1,0 +1,13 @@
+# Render Blueprint: New + > Blueprint > pick this repo. Creates the prediction API (free plan).
+services:
+  - type: web
+    name: cs105-student-performance-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r api/requirements.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
