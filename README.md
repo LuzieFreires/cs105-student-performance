@@ -5,14 +5,16 @@ Predicts whether a secondary-school student is likely to **fail** the Portuguese
 > **Educational use only.** The model was trained on data from two schools in Portugal (2005–2006). It is a class project and must not be used for real academic decisions.
 
 ## Group members
-| Name | Role | Contribution |
-|---|---|---|
-| _Member 1_ | Project lead | |
-| _Member 2_ | Data analyst (EDA) | |
-| _Member 3_ | Data engineer (preprocessing) | |
-| _Member 4_ | ML engineer (models and tuning) | |
-| _Member 5_ | Evaluator (metrics and interpretability) | |
-| _Member 6_ | App developer | |
+| Name | Role | Responsibilities | Deliverables |
+|---|---|---|---|
+| Trexan Sanico | Project Lead and Technical Writer | Problem framing, project proposal, coordination, ethics and data-privacy discussion | 1. Project Proposal · 5. Technical Report |
+| Mary Coolen Nandin | Technical Writer and Documentation Lead | IMRaD technical report, APA 7th references, AI Use Statement, member contributions | 1. Project Proposal · 5. Technical Report |
+| Cassandra Jielin Rocillo | Data Analyst and Data Engineer | EDA and visualizations, preprocessing, feature engineering, leakage-safe pipeline | 2. Jupyter Notebook |
+| Marvin Luiz Palabrica | ML Engineer and Evaluator | Model training and comparison, hyperparameter tuning, test-set evaluation, error analysis, SHAP and permutation importance | 2. Jupyter Notebook |
+| Luzie Ann Freires | App Developer and Repository Manager | GitHub repository, prediction API, Render deployment, APK release | 3. Source Code Repository · 4. Deployed Application |
+| Czharina Mae Jacildo | App Developer and QA Tester | Flutter mobile app (form, results, About page), input validation, testing on devices | 3. Source Code Repository · 4. Deployed Application |
+
+All six members present their own part in the video (deliverable 6). Contribution percentages are listed in the technical report.
 
 ## Problem
 - **Users:** class advisers, guidance counselors, subject teachers
