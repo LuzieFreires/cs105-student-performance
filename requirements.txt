@@ -1,13 +1,15 @@
-# Notebook dependencies (minimum versions the code needs).
-# After the notebook runs in Colab, replace these with the exact versions printed
-# by the last code cell of Section 8, so the deployed API loads the model without errors.
-pandas
-numpy
-scipy
-scikit-learn>=1.2
-xgboost
-shap
-joblib
-matplotlib
-seaborn>=0.13
-jupyter
+# Notebook + API dependencies, pinned to the versions used to train the saved model (Python 3.12.10)
+pandas==3.1.2
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+xgboost==3.4.1
+shap==0.54.1
+joblib==1.6.0
+matplotlib==3.11.2
+seaborn==0.13.2
+jupyter==1.1.1
+fastapi==0.165.1
+uvicorn==0.55.0
+pydantic==2.14.4
+httpx==0.29.0

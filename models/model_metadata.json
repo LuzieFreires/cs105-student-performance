@@ -1,0 +1,326 @@
+{
+  "model_name": "XGBoost",
+  "best_params": {
+    "colsample_bytree": 0.7361074625809747,
+    "learning_rate": 0.015019490572374374,
+    "max_depth": 4,
+    "min_child_weight": 1,
+    "n_estimators": 104,
+    "reg_lambda": 1.3260331922696553,
+    "subsample": 0.9083868719818244
+  },
+  "decision_threshold": 0.5,
+  "positive_class": "Fail (G3 < 10)",
+  "input_columns": [
+    "school",
+    "sex",
+    "age",
+    "address",
+    "famsize",
+    "Pstatus",
+    "Medu",
+    "Fedu",
+    "Mjob",
+    "Fjob",
+    "reason",
+    "guardian",
+    "traveltime",
+    "studytime",
+    "failures",
+    "schoolsup",
+    "famsup",
+    "paid",
+    "activities",
+    "nursery",
+    "higher",
+    "internet",
+    "romantic",
+    "famrel",
+    "freetime",
+    "goout",
+    "Dalc",
+    "Walc",
+    "health",
+    "absences"
+  ],
+  "numeric_ranges": {
+    "age": [
+      15,
+      22
+    ],
+    "Medu": [
+      0,
+      4
+    ],
+    "Fedu": [
+      0,
+      4
+    ],
+    "traveltime": [
+      1,
+      4
+    ],
+    "studytime": [
+      1,
+      4
+    ],
+    "failures": [
+      0,
+      4
+    ],
+    "famrel": [
+      1,
+      5
+    ],
+    "freetime": [
+      1,
+      5
+    ],
+    "goout": [
+      1,
+      5
+    ],
+    "Dalc": [
+      1,
+      5
+    ],
+    "Walc": [
+      1,
+      5
+    ],
+    "health": [
+      1,
+      5
+    ],
+    "absences": [
+      0,
+      93
+    ]
+  },
+  "categorical_options": {
+    "school": [
+      "GP",
+      "MS"
+    ],
+    "sex": [
+      "F",
+      "M"
+    ],
+    "address": [
+      "R",
+      "U"
+    ],
+    "famsize": [
+      "GT3",
+      "LE3"
+    ],
+    "Pstatus": [
+      "A",
+      "T"
+    ],
+    "Mjob": [
+      "at_home",
+      "health",
+      "other",
+      "services",
+      "teacher"
+    ],
+    "Fjob": [
+      "at_home",
+      "health",
+      "other",
+      "services",
+      "teacher"
+    ],
+    "reason": [
+      "course",
+      "home",
+      "other",
+      "reputation"
+    ],
+    "guardian": [
+      "father",
+      "mother",
+      "other"
+    ],
+    "schoolsup": [
+      "no",
+      "yes"
+    ],
+    "famsup": [
+      "no",
+      "yes"
+    ],
+    "paid": [
+      "no",
+      "yes"
+    ],
+    "activities": [
+      "no",
+      "yes"
+    ],
+    "nursery": [
+      "no",
+      "yes"
+    ],
+    "higher": [
+      "no",
+      "yes"
+    ],
+    "internet": [
+      "no",
+      "yes"
+    ],
+    "romantic": [
+      "no",
+      "yes"
+    ]
+  },
+  "test_metrics": {
+    "accuracy": 0.8077,
+    "precision_macro": 0.6673,
+    "recall_macro": 0.7227,
+    "f1_macro": 0.6857,
+    "precision_fail": 0.4138,
+    "recall_fail": 0.6,
+    "f1_fail": 0.4898,
+    "roc_auc": 0.7595
+  },
+  "baseline_values": {
+    "age": 17.0,
+    "Medu": 2.0,
+    "Fedu": 2.0,
+    "traveltime": 1.0,
+    "studytime": 2.0,
+    "failures": 0.0,
+    "famrel": 4.0,
+    "freetime": 3.0,
+    "goout": 3.0,
+    "Dalc": 1.0,
+    "Walc": 2.0,
+    "health": 4.0,
+    "absences": 2.0,
+    "school": "GP",
+    "sex": "F",
+    "address": "U",
+    "famsize": "GT3",
+    "Pstatus": "T",
+    "Mjob": "other",
+    "Fjob": "other",
+    "reason": "course",
+    "guardian": "mother",
+    "schoolsup": "no",
+    "famsup": "yes",
+    "paid": "no",
+    "activities": "no",
+    "nursery": "yes",
+    "higher": "yes",
+    "internet": "yes",
+    "romantic": "no"
+  },
+  "test_size": 130,
+  "cv_results_model_A": {
+    "Dummy (majority class)": {
+      "accuracy": 0.8459,
+      "precision_macro": 0.4229,
+      "recall_macro": 0.5,
+      "f1_macro": 0.4582,
+      "recall_fail": 0.0,
+      "roc_auc": 0.5
+    },
+    "Logistic Regression (baseline)": {
+      "accuracy": 0.7611,
+      "precision_macro": 0.6361,
+      "recall_macro": 0.7106,
+      "f1_macro": 0.6495,
+      "recall_fail": 0.6375,
+      "roc_auc": 0.7733
+    },
+    "Random Forest": {
+      "accuracy": 0.8459,
+      "precision_macro": 0.7146,
+      "recall_macro": 0.6738,
+      "f1_macro": 0.6885,
+      "recall_fail": 0.425,
+      "roc_auc": 0.8375
+    },
+    "XGBoost": {
+      "accuracy": 0.8439,
+      "precision_macro": 0.7044,
+      "recall_macro": 0.6573,
+      "f1_macro": 0.6731,
+      "recall_fail": 0.3875,
+      "roc_auc": 0.8068
+    },
+    "SVM (RBF)": {
+      "accuracy": 0.8112,
+      "precision_macro": 0.6598,
+      "recall_macro": 0.6891,
+      "f1_macro": 0.6701,
+      "recall_fail": 0.5125,
+      "roc_auc": 0.7966
+    }
+  },
+  "model_B_test_metrics": {
+    "accuracy": 0.885,
+    "precision_macro": 0.776,
+    "recall_macro": 0.809,
+    "f1_macro": 0.791,
+    "precision_fail": 0.609,
+    "recall_fail": 0.7,
+    "f1_fail": 0.651,
+    "roc_auc": 0.925
+  },
+  "top_features_permutation": [
+    {
+      "feature": "failures",
+      "importance": 0.0613
+    },
+    {
+      "feature": "school",
+      "importance": 0.0592
+    },
+    {
+      "feature": "higher",
+      "importance": 0.049
+    },
+    {
+      "feature": "guardian",
+      "importance": 0.0085
+    },
+    {
+      "feature": "nursery",
+      "importance": 0.006
+    },
+    {
+      "feature": "schoolsup",
+      "importance": 0.0055
+    },
+    {
+      "feature": "absences",
+      "importance": 0.0046
+    },
+    {
+      "feature": "address",
+      "importance": 0.0044
+    },
+    {
+      "feature": "health",
+      "importance": 0.0028
+    },
+    {
+      "feature": "famsize",
+      "importance": 0.0025
+    }
+  ],
+  "dataset": "UCI Student Performance (Portuguese course), Cortez (2008), https://doi.org/10.24432/C5TG7T",
+  "versions": {
+    "python": "3.12.10",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "shap": "0.54.1",
+    "joblib": "1.6.0"
+  }
+}
