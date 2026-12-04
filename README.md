@@ -78,7 +78,7 @@ flutter build apk --release      # output: app/build/app/outputs/flutter-apk/app
 If `models/model_metadata.json` changes, copy it to `app/assets/` before building.
 
 ## Prediction API
-- **Live:** https://cs105-student-performance-api.onrender.com once deployed on Render (interactive docs at `/docs`). The free plan sleeps when idle, so the first request can take up to a minute.
+- **Live:** https://cs105-student-performance-api.onrender.com (interactive docs: https://cs105-student-performance-api.onrender.com/docs). The free plan sleeps when idle, so the first request can take up to a minute.
 - **Endpoints:** `GET /health`, `GET /model-info`, `POST /predict`
 - **Run locally:**
   ```bash
