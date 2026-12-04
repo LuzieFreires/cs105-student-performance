@@ -26,8 +26,10 @@ data/        student-por.csv (used), student-mat.csv, student.txt (data dictiona
 notebooks/   Student_Performance_PassFail.ipynb: EDA, preprocessing, models, tuning, evaluation
 src/         student_features.py: feature engineering shared by the notebook and the app
 models/      final_pipeline.joblib + model_metadata.json (created by the notebook)
-app/         mobile app and API (coming)
+api/         FastAPI prediction server (loads the saved pipeline), deployed on Render
+app/         Flutter Android app (calls the API)
 docs/        proposal, report, video link
+render.yaml  Render Blueprint for the API
 ```
 
 ## How to run the notebook
@@ -40,10 +42,50 @@ jupyter notebook notebooks/Student_Performance_PassFail.ipynb
 ```
 
 ## Results
-_To be filled in after the final run: CV comparison table, test-set metrics, top features._
+5-fold stratified cross-validation on the training set (Model A, no G1/G2):
 
-## Live app
-_Link coming._
+| Model | Macro-F1 | Fail recall | ROC-AUC |
+|---|---|---|---|
+| Dummy (always "Pass") | 0.458 | 0.000 | 0.500 |
+| Logistic Regression (baseline) | 0.649 | 0.637 | 0.773 |
+| SVM (RBF) | 0.670 | 0.512 | 0.797 |
+| XGBoost | 0.673 | 0.388 | 0.807 |
+| Random Forest | 0.688 | 0.425 | 0.837 |
+| **XGBoost, tuned (final)** | **0.709** | 0.662 | 0.829 |
+
+Held-out test set (130 students, 20 failing), threshold 0.5:
+
+| | Accuracy | Macro-F1 | Fail precision | Fail recall | ROC-AUC |
+|---|---|---|---|---|---|
+| **Model A: XGBoost, no G1/G2 (deployed)** | 0.808 | 0.686 | 0.414 | 0.600 | 0.760 |
+| Model B: XGBoost, with G1/G2 | 0.885 | 0.791 | 0.609 | 0.700 | 0.925 |
+
+Most important inputs (permutation importance): past class failures, school, and wanting higher education. 68% of test errors are students whose final grade was 8–11, close to the pass mark.
+
+## Mobile app (Android APK)
+Download the APK from the [Releases page](../../releases/latest) and install it (allow "Install unknown apps"). The app:
+- has an input form with validation (required fields, whole numbers, valid ranges)
+- shows the prediction in plain language with the probability of failing
+- lists the top contributing inputs (exact TreeSHAP from XGBoost, grouped by form field)
+- has an "About the Model" page (algorithm, dataset, test performance), friendly error messages, dark mode, and a server address setting
+
+Build it yourself (Flutter 3.47+):
+```bash
+cd app
+flutter pub get
+flutter build apk --release      # output: app/build/app/outputs/flutter-apk/app-release.apk
+```
+If `models/model_metadata.json` changes, copy it to `app/assets/` before building.
+
+## Prediction API
+- **Live:** https://cs105-student-performance-api.onrender.com once deployed on Render (interactive docs at `/docs`). The free plan sleeps when idle, so the first request can take up to a minute.
+- **Endpoints:** `GET /health`, `GET /model-info`, `POST /predict`
+- **Run locally:**
+  ```bash
+  pip install -r api/requirements.txt
+  uvicorn api.main:app --reload       # from the repository root, then open http://127.0.0.1:8000/docs
+  ```
+- **Deploy on Render:** New → Blueprint → select this repository. `render.yaml` sets everything up: Python 3.12.10, the build and start commands, and the health check.
 
 ## Dataset
 Cortez, P. (2008). *Student Performance* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5TG7T (CC BY 4.0)
